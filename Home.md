@@ -13,7 +13,7 @@ This dbt package contains a set of pre-built, pre-integrated Load and Transform 
 
 See [Design and Coding Approach for Implementation Details](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Design-and-Coding-Approach)
 
-### What SaaS Sources are Currently Supported?
+## What SaaS Sources are Currently Supported?
 
 * Hubspot CRM
 * Harvest Timesheets
