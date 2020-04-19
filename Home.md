@@ -4,13 +4,25 @@ This dbt package contains a set of pre-built, pre-integrated Load and Transform 
 
 ### What SaaS Sources are Currently Supported?
 
-| Module       | Implemented Sources | Planned Sources             |
-|--------------|---------------------|-----------------------------|
-| CRM & Sales  | Hubspot CRM         | Salesforce CRM              |
-| Projects     | Harvest Timesheets, Asana, Jira  | Netsuite Projects           |
-| Finance      | Xero, Stripe                | Chargebee, Freshbooks                    |
-| Marketing    | Mailchimp           | Salesforce Marketing Cloud, Hubspot Email Marketing  |
-| Events + Web | Segment             | Mixpanel, Google Analytics (Free), Qubit Live Tap                   |
+* Hubspot CRM
+* Harvest Timesheets
+* Xero Accounting
+* Stripe Payments (partially)
+* Asana Projects
+* Jira Projects
+* Mailchimp Email Marketing
+* Segment Events (partially)
+* GCP Billing Exports (partially)
+
+initial 1.0 release is also planned to support:
+
+* Salesforce CRM
+* NetSuite Projects
+* Mixpanel Events
+* Google Analytics (Free)
+* Google Analytics (360)
+* Qubit Live Tap
+* Chargebee Payments
 
 ### Design Goals
 
