@@ -2,6 +2,17 @@
 
 This dbt package contains a set of pre-built, pre-integrated Load and Transform dbt models for common SaaS applications. 
 
+## Design Goals
+
+1. To standardise how we source and model SaaS data sources in-general
+2. To make it simpler to run data quality tests than to not, by defining these tests in-advance
+3. To enable merging of customer, product, contact and other shared entity data with no single authoratitive source
+4. To pre-create derived analytics measures for individual and combinations of sources
+5. In-time, to create a means of selecting sources or subject areas ("modules") and have just those sources/modules loaded (and deployed for a customer)
+6. To do all of this in a way that embraces, rather than avoids, community additions to these sources and derived analytics models
+
+See [Design and Coding Approach for Implementation Details](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Design-and-Coding-Approach)
+
 ### What SaaS Sources are Currently Supported?
 
 * Hubspot CRM
@@ -24,15 +35,8 @@ initial 1.0 release is also planned to support:
 * Qubit Live Tap
 * Chargebee Payments
 
-### Design Goals
+as well as fully-supporting currently partially-supported sources
 
-1. To standardise how we source and model SaaS data sources in-general
-2. To make it simpler to run data quality tests than to not, by defining these tests in-advance
-3. To enable merging of customer, product, contact and other shared entity data with no single authoratitive source
-4. To pre-create derived analytics measures for individual and combinations of sources
-5. In-time, to create a means of selecting sources or subject areas ("modules") and have just those sources/modules loaded (and deployed for a customer)
-6. To do all of this in a way that embraces, rather than avoids, community additions to these sources and derived analytics models
 
-See [Design and Coding Approach for Implementation Details](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Design-and-Coding-Approach)
 
 
