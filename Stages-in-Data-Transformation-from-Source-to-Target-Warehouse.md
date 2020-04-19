@@ -1,0 +1,1 @@
+![](https://github.com/rittmananalytics/ra_bi_apps/raw/master/ra_biapps/img/sde_sil_diagram.png)
