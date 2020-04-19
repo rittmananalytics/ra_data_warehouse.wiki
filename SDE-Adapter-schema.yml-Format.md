@@ -1,0 +1,1 @@
+![](https://github.com/rittmananalytics/ra_bi_apps/blob/master/ra_biapps/img/schema.yml_format_sde_adapters.png)
