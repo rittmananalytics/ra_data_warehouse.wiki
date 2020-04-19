@@ -1,3 +1,9 @@
+## Feature Overview
+
+Customers, contacts, projects and other shared dimensions are automatically created from all data sources, deduplicating by name and merge lookup files using a process that preserves source system keys whilst assigning a unique ID for each customer, contact etc.
+
+## Design Pattern
+
 1. Each sta_* source adapter t_* source view for the dimension provides a unique ID, prefixed with the source name, and another field value (for example, user name) that can be used for deduplicating dimension members downstream. These fields are then initially merged (UNION ALL) together in the i_* integration view.
 
 ![](https://github.com/rittmananalytics/ra_data_warehouse/blob/master/ra_dw/img/sta_dimension_sources_to_int_merge.png)
