@@ -12,5 +12,5 @@
 
 ### Warehouse Modules
 
-* ![Selectable Data Sources and Warehouse Modules Design Pattern](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Selectable-Data-Sources-Design-Pattern)
+* [Selectable Data Sources and Warehouse Modules Design Pattern](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Selectable-Data-Sources-Design-Pattern)
 
