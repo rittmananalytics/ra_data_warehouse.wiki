@@ -2,6 +2,16 @@
 
 This dbt package contains a set of pre-built, pre-integrated Load and Transform dbt models for common SaaS applications. 
 
+### What SaaS Sources are Currently Supported?
+
+| Module       | Implemented Sources | Planned Sources             |
+|--------------|---------------------|-----------------------------|
+| CRM & Sales  | Hubspot CRM         | Salesforce CRM              |
+| Projects     | Harvest Timesheets, Asana, Jira  | Netsuite Projects           |
+| Finance      | Xero, Stripe                | Chargebee, Freshbooks                    |
+| Marketing    | Mailchimp           | Salesforce Marketing Cloud, Hubspot Email Marketing  |
+| Events + Web | Segment             | Mixpanel, Google Analytics (Free), Qubit Live Tap                   |
+
 ### Design Goals
 
 1. To standardise how we source and model SaaS data sources in-general
