@@ -13,4 +13,5 @@
 ### Warehouse Modules
 
 * [Selectable Data Sources and Warehouse Modules Design Pattern](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Selectable-Data-Sources-Design-Pattern)
+* [Separation of Warehouse Tables from Transformation Views Design Pattern](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Separation-of-Warehouse-Tables-and-Transformation-Views-Design-Pattern)
 
