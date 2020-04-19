@@ -1,1 +1,1 @@
-![](https://github.com/rittmananalytics/ra_bi_apps/blob/master/ra_biapps/img/schema.yml_format_sde_adapters.png)
+![](https://github.com/rittmananalytics/ra_data_warehouse/blob/master/ra_dw/img/sta_model_format_simple_rename.png)
