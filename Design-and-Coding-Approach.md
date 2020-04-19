@@ -11,3 +11,6 @@
 * [Dimension Merge and Deduplicate Design Pattern](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Dimension-Merge-and-Deduplicate-Design-Pattern)
 
 ### Warehouse Modules
+
+* [Selectable Data Sources and Warehouse Modules Design Pattern]
+(https://github.com/rittmananalytics/ra_data_warehouse/wiki/Selectable-Data-Sources-Design-Pattern)
