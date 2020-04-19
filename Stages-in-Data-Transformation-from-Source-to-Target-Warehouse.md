@@ -1,1 +1,1 @@
-![](https://github.com/rittmananalytics/ra_bi_apps/raw/master/ra_biapps/img/sde_sil_diagram.png)
+![](https://github.com/rittmananalytics/ra_bi_apps/blob/master/ra_biapps/img/components_of_a_data_source.png)
