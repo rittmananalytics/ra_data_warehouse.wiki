@@ -1,8 +1,8 @@
-# Introduction
+## # Introduction
 
 This dbt package contains a set of pre-built, pre-integrated Load and Transform dbt models for common SaaS applications. 
 
-## Design Goals
+### ## Design Goals
 
 1. To standardise how we source and model SaaS data sources in-general
 2. To make it simpler to run data quality tests than to not, by defining these tests in-advance
