@@ -2,8 +2,7 @@
 
 ## Model configuration
 
-- Model-specific attributes (like sort/dist keys) should be specified in the model.
-- If a particular configuration applies to all models in a directory, it should be specified in the `dbt_project.yml` file.
+- If a particular configuration applies to all models in a directory, it should be specified in the `dbt_project.yml` file, for example `schema=staging` for `stg_` models.
 - Each model should have a Jinja-wrapped configuration block at the top of the model file to disable compilation if the data source or warehouse module is disabled in the dbt_project.yml file
 
 ```
@@ -38,7 +37,6 @@
 - `stg_vendorname_apptype_sourcename` for stg_ models
 - `int_dimensionname` / `int_factname` for integration models
 - `wh_tablename_dim` or `wh_tablename_fact` for warehouse models
-* Use names based on the _business_ terminology, rather than the source terminology.
 * Table names should be plurals, e.g. `accounts`.
 * Each model should have a primary key.
 * The primary key of a model should be named `<object>_id`, e.g. `account_id` – this makes it easier to know what `id` is being referenced in downstream joined models.
@@ -84,13 +82,8 @@ select * from filtered_events
 - The `as` keyword should be used when aliasing a field or table
 - Fields should be stated before aggregates / window functions
 - Ordering and grouping by a number (eg. group by 1, 2) is preferred. Note that if you are grouping by more than a few columns, it may be worth revisiting your model design.
-- Specify join keys - do not use `using`. Certain warehouses have inconsistencies in `using` results (specifically Snowflake).
-- Prefer `union all` to `union` [*](http://docs.aws.amazon.com/redshift/latest/dg/c_example_unionall_query.html)
-- Avoid table aliases in join conditions (especially initialisms) – it's harder to understand what the table called "c" is compared to "customers".
 - If joining two or more tables, _always_ prefix your column names with the table alias. If only selecting from one table, prefixes are not needed.
 - Be explicit about your join (i.e. write `inner join` instead of `join`). `left joins` are normally the most useful, `right joins` often indicate that you should change which table you select `from` and which one you `join` to.
-
-- *DO NOT OPTIMIZE FOR A SMALLER NUMBER OF LINES OF CODE. NEWLINES ARE CHEAP, BRAIN TIME IS EXPENSIVE*
 
 ### Example SQL
 ```sql
