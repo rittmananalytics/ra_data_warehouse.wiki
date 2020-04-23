@@ -2,9 +2,9 @@
 
 * [Overall Design and Transform Approach](https://github.com/rittmananalytics/ra_bi_apps/wiki/Stages-in-Data-Transformation-from-Source-to-Target-Warehouse)
 
-### Source Transform Adapters
-* [SDE Extract, Transform and Rename Model Format](https://github.com/rittmananalytics/ra_bi_apps/wiki/SDE-Extract,-Transform-and-Rename-Model-Format)
-* [SDE Adapter schema.yml Format](https://github.com/rittmananalytics/ra_bi_apps/wiki/SDE-Adapter-schema.yml-Format)
+### Source Staging Adapters
+* [STG Extract, Transform and Rename Model Format](https://github.com/rittmananalytics/ra_bi_apps/wiki/SDE-Extract,-Transform-and-Rename-Model-Format)
+* [STG Adapter schema.yml Format](https://github.com/rittmananalytics/ra_bi_apps/wiki/SDE-Adapter-schema.yml-Format)
 
 ### Integrations
 
