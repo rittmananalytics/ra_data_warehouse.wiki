@@ -46,6 +46,7 @@ dbt run-operation drop_schemas --args '{staging_schema_name: staging, seed_schem
 
 Using a text editor, edit the dbt_project.yml config file to enable/disable individual data sources or warehouse modules
 
+```
 # data sources
       enable_harvest_projects_source:      true
       enable_hubspot_crm_source:           true
@@ -63,6 +64,7 @@ Using a text editor, edit the dbt_project.yml config file to enable/disable indi
       enable_projects_warehouse:    true
       enable_marketing_warehouse:   true
       enable_ads_warehouse:         true
+```
 
 ## 4. Configure your profiles.yml file
 
