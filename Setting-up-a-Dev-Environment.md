@@ -1,5 +1,3 @@
-# Setting up a dev environment
-
 From the Terminal CLI, run the following dbt run operation command supplying values for these parameters:
 
 - prefix : dataset name prefix, for example `mark`
