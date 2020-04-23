@@ -30,14 +30,14 @@
 ## Naming and field conventions
 
 * Use the following naming standards for models:
-** `s_` for sources
-** stg_ for source-specific staging and renaming models
-** int_ for integration (source merge) models
-** wh_ for warehouse models
+- `s_` for sources
+- `stg_` for source-specific staging and renaming models
+- `int_` for integration (source merge) models
+- `wh_` for warehouse models
 * Schema, table and column names should be in `snake_case`.
-** stg_vendorname_apptype_sourcename for stg_ models
-** int_dimension / int_fact for integration models
-** wh_tablename_dim or wh_tablename_fact for warehouse models
+- `stg_vendorname_apptype_sourcename` for stg_ models
+- `int_dimensionname` / `int_factname` for integration models
+- `wh_tablename_dim` or `wh_tablename_fact` for warehouse models
 * Use names based on the _business_ terminology, rather than the source terminology.
 * Table names should be plurals, e.g. `accounts`.
 * Each model should have a primary key.
