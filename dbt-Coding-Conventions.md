@@ -18,8 +18,9 @@
 ```
 
 ## dbt conventions
-* Only `stg_` models (or `base_` models if your project requires them) should select from `source`s.
+* Only `stg_` models should select from `source`s.
 * All other models should only select from other models.
+* Where possible, all models used for transformations (i.e. not final fact or dimension tables) should be materialized as views, and deployed into the _staging dataset so as not to clutter the main deployment dataset
 
 ## Testing
 
@@ -28,7 +29,15 @@
 
 ## Naming and field conventions
 
+* Use the following naming standards for models:
+** `s_` for sources
+** stg_ for source-specific staging and renaming models
+** int_ for integration (source merge) models
+** wh_ for warehouse models
 * Schema, table and column names should be in `snake_case`.
+** stg_vendorname_apptype_sourcename for stg_ models
+** int_dimension / int_fact for integration models
+** wh_tablename_dim or wh_tablename_fact for warehouse models
 * Use names based on the _business_ terminology, rather than the source terminology.
 * Table names should be plurals, e.g. `accounts`.
 * Each model should have a primary key.
