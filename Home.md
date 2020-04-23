@@ -18,25 +18,18 @@ See [Design and Coding Approach for Implementation Details](https://github.com/r
 * Hubspot CRM
 * Harvest Timesheets
 * Xero Accounting
-* Stripe Payments (partially)
+* Stripe Payments 
 * Asana Projects
 * Jira Projects
 * Mailchimp Email Marketing
-* Segment Events (partially)
-* GCP Billing Exports (partially)
+* Segment Events 
+* GCP Billing Exports 
+* Google Ads 
+* Facebook Ads
 
-initial 1.0 release is also planned to support:
+## What Warehouse modules are Currently Modelled?
 
-* Salesforce CRM
-* NetSuite Projects
-* Mixpanel Events
-* Google Analytics (Free)
-* Google Analytics (360)
-* Qubit Live Tap
-* Chargebee Payments
-
-as well as fully-supporting currently partially-supported sources
-
-
-
-
+* Finance (Invoices, Chart of Accounts, Currencies)
+* CRM (Deals, Contacts, Companies)
+* Projects (Timesheet Projects, Timesheet Tasks, Delivery Projects, Delivery Tasks, Timesheets, Users)
+* Marketing (email lists, email sends, email
