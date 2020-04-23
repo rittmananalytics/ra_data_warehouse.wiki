@@ -47,7 +47,7 @@ ra_data_warehouse:
 
 ```
 
-## 2. Bootstrap Required Database Schemas
+## 3. Bootstrap Required Database Schemas
 
 From the Terminal CLI, set the `schema_prefix` env variable:
 
@@ -77,7 +77,7 @@ Then run this `dbt run operation` command:
 dbt run-operation drop_schemas --args '{staging_schema_name: staging, seed_schema_name: seed,  logs_schema_name: logs}' --profile ra_data_warehouse --target ra_dw
 ```
 
-## 3. Enable or Disable Data Sources and Warehouse Modules
+## 4. Enable or Disable Data Sources and Warehouse Modules
 
 Using a text editor, edit the dbt_project.yml config file to enable/disable individual data sources or warehouse modules
 
