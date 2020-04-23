@@ -2,7 +2,7 @@
 
 ## Design Pattern
 
-1. All transformation models and seed files deployed in separate datasets to main dimensional model tables
+All transformation models and seed files deployed in separate datasets to main dimensional model tables
 
 ```
   ra_data_warehouse:
