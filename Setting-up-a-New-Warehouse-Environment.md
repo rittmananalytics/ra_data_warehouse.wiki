@@ -105,9 +105,10 @@ Using a text editor, edit the dbt_project.yml config file to enable/disable indi
 
 ## 5. Deploy the dbt Package
 
-From the Terminal command line, type in:
+From the Terminal command line, type in (replace schema_prefix with your own prefix, e.g. rob, test, demo):
 
 ```
+export schema_prefix=test_dev
 dbt deps
 dbt seed --profile ra_data_warehouse --target ra_dw
 dbt run --profile ra_data_warehouse --target ra_dw
