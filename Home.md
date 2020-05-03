@@ -15,7 +15,7 @@ This dbt package contains a set of pre-built, pre-integrated Load and Transform 
 
 ![Model Layers](https://github.com/rittmananalytics/ra_data_warehouse/blob/master/ra_dw/img/data_flow.png)
 
-See [Design and Coding Approach for Implementation Details](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Design-and-Coding-Approach)
+See [Design and Coding Approach](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Design-and-Coding-Approach) for Implementation Details
 
 ## Current Dimensional Model
 
