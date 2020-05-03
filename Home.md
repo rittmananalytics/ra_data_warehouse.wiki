@@ -17,7 +17,7 @@ See [Setting up a new Warehouse Environment](https://github.com/rittmananalytics
 
 ## Current Dimensional Model
 
-
+![Dimensional Model](https://github.com/rittmananalytics/ra_data_warehouse/blob/master/ra_dw/img/dimensional_model.png)
 
 ## What SaaS Sources are Currently Supported?
 
