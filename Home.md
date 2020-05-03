@@ -15,6 +15,10 @@ See [Design and Coding Approach for Implementation Details](https://github.com/r
 
 See [Setting up a new Warehouse Environment](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Setting-up-a-New-Warehouse-Environment) for instructions on how to set-up your own dev environment, or a new client environment
 
+## Current Dimensional Model
+
+
+
 ## What SaaS Sources are Currently Supported?
 
 * Hubspot CRM
