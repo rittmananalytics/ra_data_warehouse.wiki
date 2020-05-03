@@ -29,9 +29,18 @@ See [Setting up a new Warehouse Environment](https://github.com/rittmananalytics
 * Google Ads 
 * Facebook Ads
 
+data sources on roadmap for Q2 2020 include:
+
+* Mixpanel Events
+* Salesforce CRM
+* Bamboo HRMS
+* Chargebee Payments
+* Intercom Messaging
+* Google Analytics (Free & 360)
+
 ## What Warehouse modules are Currently Modelled?
 
 * Finance (Invoices, Chart of Accounts, Currencies)
 * CRM (Deals, Contacts, Companies)
 * Projects (Timesheet Projects, Timesheet Tasks, Delivery Projects, Delivery Tasks, Timesheets, Users)
-* Marketing (email lists, email sends, email
+* Marketing (Email lists, Email sends, Email campaigns, Ad Campaigns, Ad Performance, Web Page Views, Web Sessions)
