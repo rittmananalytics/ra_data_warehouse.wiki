@@ -13,7 +13,8 @@ This repository contains a set of pre-built dbt Load and Transform models for co
 3. To enable merging of customer, product, contact and other shared entity data with no single authoratitive source
 4. To pre-create derived analytics measures for individual and combinations of sources
 5. In-time, to create a means of selecting sources or subject areas ("modules") and have just those sources/modules loaded (and deployed for a customer)
-6. To do all of this in a way that embraces, rather than avoids, community additions to these sources and derived analytics models
+6. To enable use of either Stitch, Fivetran or Segment as the pipeline technology based on client need
+7. To do all of this in a way that embraces, rather than avoids, community additions to these sources and derived analytics models
 
 ## What are the Layers in the Warehouse Data Model?
 
