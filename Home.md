@@ -35,6 +35,8 @@ See [Design and Coding Approach](https://github.com/rittmananalytics/ra_data_war
 * GCP Billing Exports 
 * Google Ads 
 * Facebook Ads
+* Intercom Messaging
+* Custom data sources
 
 data sources on roadmap for Q2 2020 include:
 
@@ -42,7 +44,7 @@ data sources on roadmap for Q2 2020 include:
 * Salesforce CRM
 * Bamboo HRMS
 * Chargebee Payments
-* Intercom Messaging
+
 * Google Analytics (Free & 360)
 
 ## What Warehouse modules are Currently Modelled?
