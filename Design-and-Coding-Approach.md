@@ -1,8 +1,8 @@
-## Overall Design Approach
+## 1. Overall Design Approach
 
-* [Introduction](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Introduction)
-* [Overall Design and Transform Approach](https://github.com/rittmananalytics/ra_bi_apps/wiki/Stages-in-Data-Transformation-from-Source-to-Target-Warehouse)
-* [dbt Coding Conventions](https://github.com/rittmananalytics/ra_data_warehouse/wiki/dbt-Coding-Conventions)
+1.1 [Introduction](https://github.com/rittmananalytics/ra_data_warehouse/wiki/Introduction)
+1.2 [Overall Design and Transform Approach](https://github.com/rittmananalytics/ra_bi_apps/wiki/Stages-in-Data-Transformation-from-Source-to-Target-Warehouse)
+1.3 [dbt Coding Conventions](https://github.com/rittmananalytics/ra_data_warehouse/wiki/dbt-Coding-Conventions)
 
 ### Source Staging Adapters
 * [STG Extract, Transform and Rename Model Format](https://github.com/rittmananalytics/ra_bi_apps/wiki/SDE-Extract,-Transform-and-Rename-Model-Format)
