@@ -1,1 +1,1 @@
-![](https://github.com/rittmananalytics/ra_data_warehouse/blob/master/ra_dw/img/components_of_a_data_source.png)
+![](https://github.com/rittmananalytics/ra_data_warehouse/blob/master/img/components_of_a_data_source.png)
