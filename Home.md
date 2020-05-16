@@ -36,11 +36,11 @@ See [Design and Coding Approach](https://github.com/rittmananalytics/ra_data_war
 * Google Ads 
 * Facebook Ads
 * Intercom Messaging
+* Mixpanel Events
 * Custom data sources
 
 data sources on roadmap for Q2 2020 include:
 
-* Mixpanel Events
 * Salesforce CRM
 * Bamboo HRMS
 * Chargebee Payments
