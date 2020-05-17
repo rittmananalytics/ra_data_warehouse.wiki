@@ -196,4 +196,4 @@ dbt seed --profile ra_data_warehouse --target dev
 10. Finally, start your first data warehouse load.
 ```
 dbt run --profile ra_data_warehouse --target dev
-```]
+```
