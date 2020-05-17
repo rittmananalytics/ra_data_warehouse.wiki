@@ -1,4 +1,4 @@
-## 1. Clone the Warehouse Git Repo
+1. Clone the Warehouse Git Repo
 
 Using Github Desktop or the git CLI on Terminal, clone the git repo:
 
@@ -6,7 +6,7 @@ Using Github Desktop or the git CLI on Terminal, clone the git repo:
 git clone git@github.com:rittmananalytics/ra_data_warehouse.git
 ```
 
-## 2. Create or edit `profiles.yml` with the following content and place it under `~/.dbt/` on your machine. For safety, `dev` is a default target.
+2. Create or edit `profiles.yml` with the following content and place it under `~/.dbt/` on your machine. For safety, `dev` is a default target.
 
 ```yaml
 ra_data_warehouse:
@@ -51,13 +51,9 @@ ra_data_warehouse:
         client_x509_cert_url: [your GCP pclient_x509_cert_url]
 ```
 
-## 3. Bootstrap Required Database Schemas
 
-Optionally, from the Terminal CLI set the `schema_prefix` env variable:
 
-```
-export schema_prefix=mark
-```
+
 
 ## 4. Enable or Disable Data Sources and Warehouse Modules
 
@@ -83,7 +79,11 @@ Using a text editor, edit the dbt_project.yml config file to enable/disable indi
       enable_ads_warehouse:         true
 ```
 
+4. Optionally set a schema prefix (for example `mark` to create `mark_analytics`, `mark_analytics_staging` etc.
 
+```
+export schema_prefix=mark
+```
 
 ## 5. Deploy the dbt Package
 
