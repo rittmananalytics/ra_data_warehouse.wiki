@@ -53,29 +53,48 @@ ra_data_warehouse:
 
 4. Enable or Disable Data Sources and Warehouse Modules
 
-Using a text editor, edit the dbt_project.yml config file to enable/disable individual data sources or warehouse modules
+Using a text editor, edit the `dbt_project.yml` config file to enable/disable individual data sources or warehouse modules
 
 ```yaml
-# data sources
-      enable_harvest_projects_source:      true
-      enable_hubspot_crm_source:           true
-      enable_asana_projects_source:        true
-      enable_jira_projects_source:         true
-      enable_stripe_payments_source:       true
-      enable_xero_accounting_source:       true
-      enable_mailchimp_email_source:       true
-      enable_segment_events_source:        true
-      enable_google_ads_source:            true
-      enable_facebook_ads_source:          true
+vars:
+      enable_harvest_projects_source:      [true|false]
+      enable_hubspot_crm_source:           [true|false]
+      enable_asana_projects_source:        [true|false]
+      enable_jira_projects_source:         [true|false]
+      enable_stripe_payments_source:       [true|false]
+      enable_xero_accounting_source:       [true|false]
+      enable_mailchimp_email_source:       [true|false]
+      enable_segment_events_source:        [true|false]
+      enable_google_ads_source:            [true|false]
+      enable_facebook_ads_source:          [true|false]
+      enable_intercom_messaging_source:    [true|false]
+      enable_custom_source_1:              [true|false]
+      enable_custom_source_2:              [true|false]
+      enable_mixpanel_events_source:       [true|false]
 # warehouse modules
-      enable_crm_warehouse:         true
-      enable_finance_warehouse:     true
-      enable_projects_warehouse:    true
-      enable_marketing_warehouse:   true
-      enable_ads_warehouse:         true
+      enable_crm_warehouse:         [true|false]e
+      enable_finance_warehouse:     [true|false]
+      enable_projects_warehouse:    [true|false]
+      enable_marketing_warehouse:   [true|false]
+      enable_ads_warehouse:         [true|false]
+      enable_product_warehouse:     [true|false]
 ```
 
+5. Then, within the same `dbt_project.yml` config file and for each data source enabled, provide the schema and table name for each table within the data source and if multiple ETL pipeline options are available, the pipeline technology. 
 
+For example, for Facebook Ads where only Stitch is supported as the ETL pipeline
+
+```yaml
+stg_facebook_ads:
+              vars:
+                  id-prefix: [Your datasource prefix, unique for each source, e.g. fbads-]
+                  stitch_adcreative_table: [Your Stitch dataset and table name, e.g. stitch_facebook_ads.adcreative]
+                  stitch_ads_table: [Your Stitch dataset and table name, e.g. stitch_facebook_ads.ads]
+                  stitch_adsets_table: [Your Stitch dataset and table name, e.g. stitch_facebook_ads.adsets]
+                  stitch_campaigns_table: [Your Stitch dataset and table name, e.g. stitch_facebook_ads.campaigns]
+                  stitch_ads_insights_age_and_gender_table: [Your Stitch dataset and table name, e.g. stitch_facebook_ads.ads_insights_age_and_gender]
+                  stitch_ads_insights_table: [Your Stitch dataset and table name, e.g. stitch_facebook_ads.ads_insights]
+```
 
 4. In the command line, with current directory set to be in the root of the project (`~/dbt`), run [dbt deps](https://docs.getdbt.com/docs/deps) to collect latest versions of dependencies, open-source dbt packages etc.
 
@@ -96,4 +115,4 @@ export schema_prefix=test_dev
 dbt deps
 dbt seed --profile ra_data_warehouse --target ra_dw
 dbt run --profile ra_data_warehouse --target ra_dw
-```
+```]
