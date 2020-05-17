@@ -193,6 +193,7 @@ Then import your seed data files:
 dbt seed --profile ra_data_warehouse --target dev
 ```
 
-Finally, start your first data warehouse load.
+10. Finally, start your first data warehouse load.
+```
 dbt run --profile ra_data_warehouse --target dev
 ```]
