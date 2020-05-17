@@ -6,74 +6,57 @@ Using Github Desktop or the git CLI on Terminal, clone the git repo:
 git clone git@github.com:rittmananalytics/ra_data_warehouse.git
 ```
 
-Then cd to the project directory:
+## 2. Create or edit `profiles.yml` with the following content and place it under `~/.dbt/` on your machine. For safety, `dev` is a default target.
 
-```
-cd ra_dw
-```
-
-## 2. Configure your profiles.yml file
-
-From the Terminal command-line, type in:
-
-```
-vi $HOME/.dbt/profiles.yml
-```
-
-then add the following entries to this file, substituting the private key appropriately:
-
-```
+```yaml
 ra_data_warehouse:
   outputs:
-    ra_dw:
+    dev:
       type: bigquery
       method: service-account-json
-      project: ra-development
-      dataset: bi_apps_dev
-      location: europe-west2
+      project: [your GCP project id]
+      dataset: analytics_dev
+      location: [your GCP data location]
       threads: 1
       timeout_seconds: 300
       keyfile_json:
         type: service_account
-        project_id: ra-development
-        private_key_id: f14ff3e3f832464e2f02f6cc964e1bdcf1ca4fb4
-        private_key: "...PRIVATE_KEY_FILE_HERE..."
-        client_email: dbt-578@ra-development.iam.gserviceaccount.com
-        client_id: 100669809469159724177
+        project_id: [your GCP project id]
+        private_key_id: [your private key id]
+        private_key: [your private key, with quotes (") aroumd key]
+        client_email: [your client_email]
+        client_id: [your client ID]
         auth_uri: https://accounts.google.com/o/oauth2/auth
         token_uri: https://oauth2.googleapis.com/token
         auth_provider_x509_cert_url: https://www.googleapis.com/oauth2/v1/certs
-        client_x509_cert_url: https://www.googleapis.com/robot/v1/metadata/x509/dbt-578%40ra-development.iam.gserviceaccount.com
-
+        client_x509_cert_url: [your GCP pclient_x509_cert_url]
+    prd:
+      type: bigquery
+      method: service-account-json
+      project: [your GCP project id]
+      dataset: analytics
+      location: [your GCP data location]
+      threads: 1
+      timeout_seconds: 300
+      keyfile_json:
+        type: service_account
+        project_id: [your GCP project id]
+        private_key_id: [your private key id]
+        private_key: [your private key, with quotes (") aroumd key]
+        client_email: [your client_email]
+        client_id: [your client ID]
+        auth_uri: https://accounts.google.com/o/oauth2/auth
+        token_uri: https://oauth2.googleapis.com/token
+        auth_provider_x509_cert_url: https://www.googleapis.com/oauth2/v1/certs
+        client_x509_cert_url: [your GCP pclient_x509_cert_url]
 ```
 
 ## 3. Bootstrap Required Database Schemas
 
-From the Terminal CLI, set the `schema_prefix` env variable:
+Optionally, from the Terminal CLI set the `schema_prefix` env variable:
 
 ```
-export schema_prefix=test_dev
-```
-
-Now run the following `dbt run operation` command supplying values for these parameters:
-
-- staging : staging dataset suffix, typically `staging`
-- seed : seed dataset suffix, typically `seed`
-
-```
-dbt run-operation bootstrap_schemas --args '{staging_schema_name: staging, seed_schema_name: seed, reset : true}' --profile ra_data_warehouse --target ra_dw
-```
-
-To drop all schemas, first set the `schema_prefix` env variable:
-
-```
-export schema_prefix=test_dev
-```
-
-Then run this `dbt run operation` command:
-
-```
-dbt run-operation drop_schemas --args '{staging_schema_name: staging, seed_schema_name: seed}' --profile ra_data_warehouse --target ra_dw
+export schema_prefix=mark
 ```
 
 ## 4. Enable or Disable Data Sources and Warehouse Modules
