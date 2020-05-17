@@ -51,15 +51,11 @@ ra_data_warehouse:
         client_x509_cert_url: [your GCP pclient_x509_cert_url]
 ```
 
-
-
-
-
-## 4. Enable or Disable Data Sources and Warehouse Modules
+4. Enable or Disable Data Sources and Warehouse Modules
 
 Using a text editor, edit the dbt_project.yml config file to enable/disable individual data sources or warehouse modules
 
-```
+```yaml
 # data sources
       enable_harvest_projects_source:      true
       enable_hubspot_crm_source:           true
@@ -78,6 +74,12 @@ Using a text editor, edit the dbt_project.yml config file to enable/disable indi
       enable_marketing_warehouse:   true
       enable_ads_warehouse:         true
 ```
+
+
+
+4. In the command line, with current directory set to be in the root of the project (`~/dbt`), run [dbt deps](https://docs.getdbt.com/docs/deps) to collect latest versions of dependencies, open-source dbt packages etc.
+
+5. [Other information on setting up machine](https://discourse.getdbt.com/t/how-we-set-up-our-computers-for-working-on-dbt-projects/243)
 
 4. Optionally set a schema prefix (for example `mark` to create `mark_analytics`, `mark_analytics_staging` etc.
 
