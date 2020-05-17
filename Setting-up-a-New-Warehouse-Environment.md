@@ -53,6 +53,39 @@ ra_data_warehouse:
 
 4. Enable or Disable Data Sources and Warehouse Modules
 
+dbt models inside this project are grouped together by logical and functional similarities of the following pattern:
+
+```
+├── analysis
+├── data                      <-- "seed" files used for matching/merging companies, projects etc
+├── macros
+├── models
+│   ├── integration           <-- "integration" models used to merge and dedupe models across multiple sources
+│   ├── sources
+│   │   ├── stg_asana_projects.        <-- "source" models with data-source specific transformations and
+│   │   ├── stg_custom_source_1            renaming of columns into common formats. Where more than one
+│   │   ├── stg_custom_source_2            pipeline technology (Stitch, Fivetran etc) is supported, these will
+│   │   ├── stg_facebook_ads               contain SQL and jinja code for each pipeline type within the one model
+│   │   ├── stg_gcp_billing_export         with the etl type configurable in the dbt_project.yml config file
+│   │   ├── stg_google_ads
+│   │   ├── stg_harvest_projects
+│   │   ├── stg_hubspot_crm
+│   │   ├── stg_intercom_messaging
+│   │   ├── stg_jira_projects
+│   │   ├── stg_mailchimp_email
+│   │   ├── stg_mixpanel_events
+│   │   ├── stg_segment_events
+│   │   ├── stg_stripe_payments
+│   │   ├── stg_unknown_values
+│   │   └── stg_xero_accounting
+│   ├── utils                           <-- "utils" models, for example for row count logging
+│   └── warehouse                       <-- "warehouse" models containing fact and dimension tables,
+│       ├── w_crm                           grouped by subject area
+│       ├── w_finance
+│       ├── w_marketing
+│       └── w_projects
+```
+
 Using a text editor, edit the `dbt_project.yml` config file to enable/disable individual data sources or warehouse modules
 
 ```yaml
@@ -110,25 +143,56 @@ stg_mixpanel_events:
 
 Note also that some data sources have variables specific to just those data sources, for example `staff_email_domain:` for the stg_asana_projects data source; also note the variables set with default values in the `integration:` section.
 
+6. You can also configure the dataset prefixes used for the sources, integration, utilities and warehouse database objects as well as whether they are created as SQL views, tables or ephemeral (sub-queries) in the `dbt_project.yml`, or leave them at their default values.
 
+```yaml
+models:
+  ra_data_warehouse:
+# data source general settings
+      sources:
+          materialized: [view|ephemeral|table, default is `view`]
+          schema: [schema prefix for source models, default is `staging`]
+# integration layer settings
+      integration:
+          materialized: [view|ephemeral|table, default is view]
+          schema: staging [schema prefix for integration models, default is `staging`]
+          vars:
+              web_sessionization_trailing_window: 3
+              web_inactivity_cutoff: 30 * 60
+# warehouse layer settings
+      warehouse:
+          materialized: [view|ephemeral|table, default is table]
+# util module settings
+      utils:
+          materialized: [view|ephemeral|table, default is view]
+          schema: [schema prefix for utils models, default is `logs`]
+# seed module settings
+seeds:
+  ra_data_warehouse:
+    schema: [schema prefix for utils models, default is `seeds`]
+```
 
-4. In the command line, with current directory set to be in the root of the project (`~/dbt`), run [dbt deps](https://docs.getdbt.com/docs/deps) to collect latest versions of dependencies, open-source dbt packages etc.
+7. Configure and connect your Stitch, Fivetran, Segment and other data sources in-line with the configuration settings you have provided in steps 4,5 and 6 so that raw data from each of your SaaS data sources is now available within your data warehouse, ready for transformation.
 
-5. [Other information on setting up machine](https://discourse.getdbt.com/t/how-we-set-up-our-computers-for-working-on-dbt-projects/243)
+8. [Other information on setting up machine](https://discourse.getdbt.com/t/how-we-set-up-our-computers-for-working-on-dbt-projects/243)
 
-4. Optionally set a schema prefix (for example `mark` to create `mark_analytics`, `mark_analytics_staging` etc.
+9. In the command line, with current directory set to be in the root of the project (`~/dbt`), optionally set a schema prefix to be used in-front of each of the dataset names dbt will be creating for you, for example to create multiple RA Warehouse environments within the same GCP project.
 
 ```
 export schema_prefix=mark
 ```
 
-## 5. Deploy the dbt Package
-
-From the Terminal command line, type in (replace schema_prefix with your own prefix, e.g. rob, test, demo):
+Then run [dbt deps](https://docs.getdbt.com/docs/deps) to collect latest versions of dependencies, open-source dbt packages etc.
 
 ```
-export schema_prefix=test_dev
 dbt deps
-dbt seed --profile ra_data_warehouse --target ra_dw
-dbt run --profile ra_data_warehouse --target ra_dw
+```
+
+Then import your seed data files:
+```
+dbt seed --profile ra_data_warehouse --target dev
+```
+
+Finally, start your first data warehouse load.
+dbt run --profile ra_data_warehouse --target dev
 ```]
