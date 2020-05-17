@@ -96,6 +96,22 @@ stg_facebook_ads:
                   stitch_ads_insights_table: [Your Stitch dataset and table name, e.g. stitch_facebook_ads.ads_insights]
 ```
 
+For Mixpanel where both Stitch and Fivetran are supported as ETL pipelines, provide a value for the `etl` variable to indicate whether Stitch or Fivetran is the pipeline technology for this data source (note that you can use Stitch for some data sources and Fivetran for others, and you can create copies of data source adapters if you have one source using one and one using the other as long as the id-prefix value is unique for each data source)
+
+```yaml
+stg_mixpanel_events:
+              vars:
+                  id-prefix: [Your datasource prefix, unique for each source, e.g. mixpanel-]
+                  etl: [fivetran|stitch]
+                  fivetran_event_table: [Your Fivetran dataset and table name,fivetran_mixpanel.event]
+                  stitch_export_table: [Your Stitch dataset and table name, e.g. mixpanel_stitch.export]
+
+```
+
+Note also that some data sources have variables specific to just those data sources, for example `staff_email_domain:` for the stg_asana_projects data source; also note the variables set with default values in the `integration:` section.
+
+
+
 4. In the command line, with current directory set to be in the root of the project (`~/dbt`), run [dbt deps](https://docs.getdbt.com/docs/deps) to collect latest versions of dependencies, open-source dbt packages etc.
 
 5. [Other information on setting up machine](https://discourse.getdbt.com/t/how-we-set-up-our-computers-for-working-on-dbt-projects/243)
