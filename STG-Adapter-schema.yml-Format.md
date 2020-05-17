@@ -1,1 +1,0 @@
-![](https://github.com/rittmananalytics/ra_data_warehouse/blob/master/ra_dw/img/schema.yml_format_sta_adapters.png)
